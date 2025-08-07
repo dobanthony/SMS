@@ -12,7 +12,11 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            //
+            $table->date('birthdate')->nullable();
+            $table->string('gender')->nullable();
+            $table->string('address')->nullable();
+            $table->string('contact_number')->nullable();
+            $table->string('guardian_name')->nullable();
         });
     }
 
@@ -22,7 +26,11 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            //
+            $table->dropColumn('birthdate');
+            $table->dropColumn('gender');
+            $table->dropColumn('address');
+            $table->dropColumn('contact_number');
+            $table->dropColumn('guardian_name');
         });
     }
 };

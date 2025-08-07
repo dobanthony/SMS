@@ -11,7 +11,7 @@ return new class extends Migration {
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->string('role')->default('student')->after('password'); // or 'user' depending on your default role
+            $table->string('role')->default('student')->after('password');
         });
     }
 
